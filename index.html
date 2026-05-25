@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BALWAS RESTAURANT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#14001f,
+#240046,
+#001d3d,
+#0d1321
+);
+
+color:white;
+overflow-x:hidden;
+}
+
+/* GLOW EFFECTS */
+
+body::before{
+content:'';
+
+position:fixed;
+
+width:1000px;
+height:1000px;
+
+background:#ff006e;
+
+filter:blur(260px);
+
+top:-500px;
+left:-400px;
+
+opacity:0.15;
+
+z-index:-1;
+}
+
+body::after{
+content:'';
+
+position:fixed;
+
+width:900px;
+height:900px;
+
+background:#00e5ff;
+
+filter:blur(260px);
+
+bottom:-450px;
+right:-350px;
+
+opacity:0.15;
+
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:25px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+
+padding:22px 55px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,0.06);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(25px);
+
+border-radius:100px;
+
+z-index:1000;
+}
+
+.logo{
+font-family:'Cinzel',serif;
+
+font-size:2.8rem;
+letter-spacing:6px;
+
+background:
+linear-gradient(
+90deg,
+#ff006e,
+#ffbe0b,
+#00e5ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.4s;
+}
+
+nav ul li a:hover{
+color:#ffbe0b;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+
+padding:190px 7% 120px;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+}
+
+.hero h5{
+font-size:1rem;
+letter-spacing:12px;
+
+margin-bottom:25px;
+
+color:#00e5ff;
+}
+
+.hero h1{
+font-family:'Cinzel',serif;
+
+font-size:8rem;
+line-height:0.95;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#ff006e,
+#ffbe0b,
+#00e5ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:850px;
+
+font-size:1.08rem;
+line-height:2.1;
+
+color:#d8d8d8;
+
+margin-bottom:55px;
+}
+
+/* BUTTONS */
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero-btn{
+padding:18px 44px;
+
+border-radius:80px;
+
+text-decoration:none;
+
+font-weight:700;
+
+transition:0.4s;
+}
+
+.primary-btn{
+background:
+linear-gradient(
+90deg,
+#ff006e,
+#ffbe0b
+);
+
+color:white;
+
+box-shadow:
+0 10px 35px rgba(255,0,110,0.35);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+}
+
+.hero-btn:hover{
+transform:translateY(-8px);
+}
+
+/* HERO IMAGE COLLAGE */
+
+.food-gallery{
+margin-top:100px;
+
+display:grid;
+
+grid-template-columns:1.6fr 1fr 1fr;
+grid-template-rows:260px 260px;
+
+gap:24px;
+
+width:100%;
+}
+
+.gallery-card{
+position:relative;
+
+overflow:hidden;
+
+border-radius:40px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+transition:0.5s;
+}
+
+.gallery-card.big{
+grid-row:span 2;
+}
+
+.gallery-card.wide{
+grid-column:span 2;
+}
+
+.gallery-card img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+object-position:center;
+
+display:block;
+
+transition:0.8s;
+}
+
+.gallery-card:hover{
+transform:translateY(-12px);
+
+box-shadow:
+0 20px 60px rgba(255,0,110,0.25);
+}
+
+.gallery-card:hover img{
+transform:scale(1.08);
+}
+
+.gallery-overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+
+padding:35px;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,0.95),
+transparent
+);
+}
+
+.gallery-overlay h3{
+font-size:2rem;
+font-weight:700;
+}
+
+/* SECTION */
+
+section{
+padding:120px 7%;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-bottom:90px;
+}
+
+.section-title h2{
+font-family:'Cinzel',serif;
+
+font-size:5.5rem;
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#ff006e,
+#ffbe0b,
+#00e5ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+max-width:760px;
+margin:auto;
+
+line-height:2.1;
+color:#d8d8d8;
+}
+
+/* MENU GRID */
+
+.menu-layout{
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(430px,1fr));
+
+gap:45px;
+}
+
+/* MENU CARD */
+
+.menu-panel{
+overflow:hidden;
+
+border-radius:45px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(25px);
+
+transition:0.5s;
+}
+
+.menu-panel:hover{
+transform:translateY(-15px);
+
+box-shadow:
+0 20px 70px rgba(255,0,110,0.20);
+}
+
+/* IMAGES */
+
+.menu-image{
+height:300px;
+overflow:hidden;
+}
+
+.menu-image img{
+width:100%;
+height:100%;
+
+object-fit:cover;
+object-position:center;
+
+display:block;
+
+transition:0.8s;
+}
+
+.menu-panel:hover img{
+transform:scale(1.08);
+}
+
+/* CONTENT */
+
+.menu-content{
+padding:40px;
+}
+
+.menu-content h3{
+font-size:2.4rem;
+font-family:'Cinzel',serif;
+
+margin-bottom:35px;
+
+color:#ffbe0b;
+}
+
+/* ITEMS */
+
+.menu-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:16px 0;
+
+border-bottom:1px dashed rgba(255,255,255,0.08);
+
+gap:20px;
+}
+
+.menu-item span{
+font-size:1rem;
+line-height:1.8;
+}
+
+.price{
+font-weight:700;
+font-size:1.05rem;
+
+color:#00e5ff;
+}
+
+/* CONTACT */
+
+.contact-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.contact-box{
+padding:60px;
+
+border-radius:50px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,0.08),
+rgba(255,255,255,0.03)
+);
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(25px);
+}
+
+.contact-box h2{
+font-family:'Cinzel',serif;
+
+font-size:4.5rem;
+
+margin-bottom:30px;
+
+background:
+linear-gradient(
+90deg,
+#ff006e,
+#ffbe0b,
+#00e5ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.contact-box h3{
+margin-bottom:12px;
+color:#ffbe0b;
+}
+
+.contact-box p{
+line-height:2;
+margin-bottom:28px;
+color:#d8d8d8;
+}
+
+.call-btn{
+display:inline-block;
+
+padding:18px 42px;
+
+border-radius:70px;
+
+background:
+linear-gradient(
+90deg,
+#ff006e,
+#ffbe0b
+);
+
+color:white;
+
+font-weight:700;
+
+text-decoration:none;
+}
+
+iframe{
+width:100%;
+height:560px;
+
+border:none;
+
+border-radius:50px;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+
+font-size:0.95rem;
+color:#d8d8d8;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+padding-top:220px;
+}
+
+.hero h1{
+font-size:4.5rem;
+}
+
+.food-gallery{
+grid-template-columns:1fr;
+grid-template-rows:auto;
+}
+
+.gallery-card,
+.gallery-card.big,
+.gallery-card.wide{
+grid-column:auto;
+grid-row:auto;
+height:320px;
+}
+
+.menu-layout{
+grid-template-columns:1fr;
+}
+
+.contact-layout{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.section-title h2,
+.contact-box h2{
+font-size:3rem;
+}
+
+.contact-box{
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+BALWAS
+</div>
+
+<ul>
+<li><a href="#home">HOME</a></li>
+<li><a href="#menu">MENU</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
+
+</nav>
+
+<header class="hero" id="home">
+
+<h5>SINCE 1970 • MUGHLAI & CHINESE</h5>
+
+<h1>
+BALWAS
+RESTAURANT
+</h1>
+
+<p>
+Authentic Mughlai flavours, Chinese delicacies,
+signature tandoori dishes and premium seafood
+served in a luxurious dining experience.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="hero-btn primary-btn">
+EXPLORE MENU
+</a>
+
+<a href="#contact" class="hero-btn secondary-btn">
+VISIT RESTAURANT
+</a>
+
+</div>
+
+<!-- MENU RELATED IMAGES -->
+
+<div class="food-gallery">
+
+<div class="gallery-card big">
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Tandoori Chicken</h3>
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Chinese Noodles</h3>
+</div>
+
+</div>
+
+<div class="gallery-card">
+
+<img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Sea Food</h3>
+</div>
+
+</div>
+
+<div class="gallery-card wide">
+
+<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=1600&auto=format&fit=crop">
+
+<div class="gallery-overlay">
+<h3>Mughlai Handi</h3>
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<div class="section-title">
+
+<h2>OUR MENU</h2>
+
+<p>
+Authentic Mughlai • Chinese • Seafood • Tandoori
+</p>
+
+</div>
+
+<div class="menu-layout">
+
+<!-- SOUPS -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>SOUPS</h3>
+
+<div class="menu-item"><span>Cream Of Veg Soup</span><span class="price">₹165</span></div>
+<div class="menu-item"><span>Cream Of Chicken Soup</span><span class="price">₹165</span></div>
+<div class="menu-item"><span>Tomato Soup</span><span class="price">₹165</span></div>
+<div class="menu-item"><span>Chicken Manchow Soup</span><span class="price">₹180</span></div>
+
+</div>
+
+</div>
+
+<!-- TANDOORI -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>TANDOORI</h3>
+
+<div class="menu-item"><span>Chicken Tandoori Half</span><span class="price">₹225</span></div>
+<div class="menu-item"><span>Chicken Tandoori Full</span><span class="price">₹475</span></div>
+<div class="menu-item"><span>Chicken Tikka</span><span class="price">₹310</span></div>
+<div class="menu-item"><span>Mutton Seekh Kabab</span><span class="price">₹440</span></div>
+
+</div>
+
+</div>
+
+<!-- CHINESE -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>CHINESE</h3>
+
+<div class="menu-item"><span>Chicken Hakka Noodles</span><span class="price">₹320</span></div>
+<div class="menu-item"><span>Combination Noodles</span><span class="price">₹340</span></div>
+<div class="menu-item"><span>Veg Fried Rice</span><span class="price">₹280</span></div>
+<div class="menu-item"><span>Chicken Fried Rice</span><span class="price">₹300</span></div>
+
+</div>
+
+</div>
+
+<!-- SEA FOOD -->
+
+<div class="menu-panel">
+
+<div class="menu-image">
+<img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="menu-content">
+
+<h3>SEA FOOD</h3>
+
+<div class="menu-item"><span>Prawns Masala</span><span class="price">₹485</span></div>
+<div class="menu-item"><span>Prawns Koliwada</span><span class="price">₹525</span></div>
+<div class="menu-item"><span>Fish Tikka</span><span class="price">₹590</span></div>
+<div class="menu-item"><span>Fish Tandoori Pomfret</span><span class="price">₹730</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>VISIT US</h2>
+
+</div>
+
+<div class="contact-layout">
+
+<div class="contact-box">
+
+<h2>BALWAS</h2>
+
+<h3>LOCATION</h3>
+
+<p>
+WRQH+R95 Maker Bhavan 3,<br>
+Shop No. 1, Ground Floor, 19,<br>
+Vitthaldas Thackersey Marg,<br>
+New Marine Lines, Marine Lines,<br>
+Mumbai, Maharashtra 400020
+</p>
+
+<h3>PHONE</h3>
+
+<p>
+022 2207 0717
+</p>
+
+<a href="tel:02222070717" class="call-btn">
+CALL NOW
+</a>
+
+</div>
+
+<iframe
+src="https://www.google.com/maps?q=WRQH+R95+Maker+Bhavan+3+Marine+Lines+Mumbai&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 BALWAS RESTAURANT • SINCE 1970 • MUGHLAI & CHINESE
+
+</footer>
+
+</body>
+
+</html>
